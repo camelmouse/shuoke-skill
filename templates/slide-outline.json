@@ -1,0 +1,19 @@
+{
+  "_说明": "逐页大纲模板。先写大纲并让用户确认，再填 data 生成。layout 取值见 references/layout-catalog.md。",
+  "course": "课程名称",
+  "pages": [
+    {"no": 1, "layout": "cover", "title": "课程说课", "content": "课程名 + 一句话定位 + 依据"},
+    {"no": 2, "layout": "agenda", "title": "五个部分", "content": "五章目录与页码范围"},
+    {"no": 3, "layout": "ladder", "title": "专业要培养什么人", "content": "三级岗位 + 三类能力"},
+    {"no": 4, "layout": "task-grid", "title": "岗位任务里挑出本课程承担的", "content": "任务全景 + 高亮"},
+    {"no": 5, "layout": "bridge", "title": "从岗位要求到可训练的动作", "content": "全谱图 → 放大 → 课程能力"},
+    {"no": 6, "layout": "ability-flow", "title": "课程能力是一条工作流程", "content": "N 项能力 + 岗位例子"},
+    {"no": 7, "layout": "system-position", "title": "课程在体系中的位置", "content": "前接 / 本课 / 后接"},
+    {"no": 8, "layout": "course-facts", "title": "课程性质与开课安排", "content": "学时学分 + 事实表"},
+    {"no": 9, "layout": "learner", "title": "学情与教学起点", "content": "三类学情 + 起点 + 数据边界"},
+    {"no": 10, "layout": "objectives", "title": "每条目标都要有证据", "content": "知识/能力/素养 × 能力 × 证据"},
+    {"no": 11, "layout": "module-bars", "title": "内容按任务重排", "content": "模块学时 + 教材章节"},
+    {"no": 12, "layout": "matrix", "title": "模块与能力对应", "content": "矩阵 + 图例"}
+  ],
+  "_后续": "13—N 按需从 table / book-resource / cards3 / resource-loop / timeline / case-questions / case-flow / assessment / features / problems / reform / closing 中选择，页数见 content-framework.md 第 7 节"
+}

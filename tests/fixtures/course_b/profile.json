@@ -1,0 +1,53 @@
+{
+  "course": {
+    "name": "健康服务营销",
+    "code": "S2007008",
+    "type": "专业核心课",
+    "credits": 2,
+    "hours": 32,
+    "theory_hours": 20,
+    "practice_hours": 12,
+    "sessions": 16,
+    "term": "第 2 学期",
+    "major": "2026 级健康管理（口腔健康管理微专业）",
+    "classes": "1、2 班共 72 人",
+    "presenter": "（测试样例）",
+    "date": "2026年12月"
+  },
+  "official_course_ability_graph": false,
+  "professional": {
+    "positions": [
+      {"level": "初级", "name": "口腔机构市场专员", "tasks": ["T01", "T02", "T03", "T04"]},
+      {"level": "中级", "name": "客服主管", "tasks": ["T05", "T06", "T07", "T08"]},
+      {"level": "高级", "name": "门店运营经理", "tasks": ["T09", "T10", "T11", "T12"]}
+    ],
+    "abilities": [
+      {"id": "P1", "name": "客户需求分析", "source": "专业能力图谱·样例"},
+      {"id": "P2", "name": "服务产品设计", "source": "专业能力图谱·样例"},
+      {"id": "P3", "name": "推广活动组织", "source": "专业能力图谱·样例"}
+    ]
+  },
+  "course_abilities": [
+    {"id": "K1", "name": "识别客户需求", "from_prof": ["P1"],
+     "task": "门诊候诊区需求访谈", "outcome": "访谈记录与需求清单",
+     "evidence": "访谈提纲＋需求清单", "sources": ["S1", "S2"]},
+    {"id": "K2", "name": "设计服务产品", "from_prof": ["P2"],
+     "task": "洁牙套餐组合设计", "outcome": "套餐结构图与说明",
+     "evidence": "套餐方案＋互评量表", "sources": ["S2"]},
+    {"id": "K3", "name": "制定价格方案", "from_prof": ["P2"],
+     "task": "套餐价格与毛利测算", "outcome": "测算表与定价建议",
+     "evidence": "测算表（公式完整）", "sources": ["S2"]},
+    {"id": "K4", "name": "组织推广活动", "from_prof": ["P3"],
+     "task": "社区义诊活动策划", "outcome": "活动方案与排期表",
+     "evidence": "方案＋可行性清单", "sources": ["S1", "S3"]},
+    {"id": "K5", "name": "评估营销效果", "from_prof": ["P1", "P3"],
+     "task": "活动复盘与转化统计", "outcome": "复盘表与改进建议",
+     "evidence": "复盘表＋改进条目", "sources": ["S3"]}
+  ],
+  "modules": [
+    {"name": "服务营销认知", "hours": 6, "abilities": ["K1"]},
+    {"name": "需求调研与分析", "hours": 8, "abilities": ["K1", "K5"]},
+    {"name": "服务产品与定价", "hours": 8, "abilities": ["K2", "K3"]},
+    {"name": "推广活动与评估", "hours": 10, "abilities": ["K4", "K5"]}
+  ]
+}

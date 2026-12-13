@@ -1,0 +1,18 @@
+{
+  "_说明": "能力映射模板。每个课程能力必须有 from_prof（挂到专业能力）与 sources（来源编号，对应 source-register.csv）。",
+  "official": false,
+  "disclaimer": "课程能力图谱为课程组依据专业能力图谱与课程标准梳理的建议版，不是学校正式发布的课程能力图谱。",
+  "abilities": [
+    {
+      "prof_ability": "专业能力名",
+      "course_ability": "课程能力名",
+      "task": "学生任务",
+      "outcome": "学习成果",
+      "evidence": "评价证据",
+      "sources": ["S1"]
+    }
+  ],
+  "modules": [
+    {"name": "模块一", "hours": 8, "abilities": ["课程能力名"]}
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "_说明": "课程事实表模板。build_course_map.py 读取 professional/course_abilities/modules；build_deck.py 读取 course 与 palette_file。字段值必须来自材料，不得填写推测值。",
+  "course": {
+    "name": "课程名称（与课程标准一致）",
+    "code": "课程代码（没有就留空字符串）",
+    "type": "专业基础课 / 专业核心课 / 公共基础课 / 实践课",
+    "credits": 3,
+    "hours": 48,
+    "theory_hours": 36,
+    "practice_hours": 12,
+    "sessions": 24,
+    "term": "第 1 学期第 3 周起",
+    "major": "2026 级××（××方向）",
+    "classes": "1、2 班共 72 人",
+    "presenter": "汇报人姓名",
+    "date": "2026年12月"
+  },
+  "official_course_ability_graph": false,
+  "professional": {
+    "positions": [
+      {"level": "初级", "name": "岗位名", "tasks": ["T01"]},
+      {"level": "中级", "name": "岗位名", "tasks": ["T05"]},
+      {"level": "高级", "name": "岗位名", "tasks": ["T09"]}
+    ],
+    "abilities": [
+      {"id": "P1", "name": "专业能力名", "source": "专业能力图谱·第几页/表几"}
+    ]
+  },
+  "course_abilities": [
+    {
+      "id": "K1",
+      "name": "课程能力名（可教、可练、可评的动作）",
+      "from_prof": ["P1"],
+      "task": "学生做的具体任务",
+      "outcome": "交付成果",
+      "evidence": "评价证据",
+      "sources": ["S1"]
+    }
+  ],
+  "modules": [
+    {"name": "模块一", "hours": 8, "abilities": ["K1"]}
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "source": "cover",
+  "primary": "#166050",
+  "primary_deep": "#0F3D33",
+  "secondary": "#103652",
+  "accent": "#A56A27",
+  "tint": "#E8EFEE",
+  "tint2": "#ECEFF1",
+  "neutral": "#F7F9F9",
+  "text": "#304B45",
+  "muted": "#5C7A74",
+  "line": "#DEE9E6",
+  "cover_bg": "#0A2923",
+  "cover_text": "#FFFFFF",
+  "g1": "#0F3D33",
+  "g2": "#166050",
+  "g3": "#103652",
+  "checks": {
+    "primary_on_white": 7.44,
+    "white_on_primary": 7.44,
+    "muted_on_white": 4.67,
+    "text_on_tint": 8.16,
+    "accent_on_white": 4.46
+  },
+  "evidence": [
+    {
+      "color": "#166050",
+      "share": 0.181,
+      "hue": 167,
+      "light": 0.23,
+      "sat": 0.63
+    },
+    {
+      "color": "#144D40",
+      "share": 0.103,
+      "hue": 166,
+      "light": 0.19,
+      "sat": 0.59
+    },
+    {
+      "color": "#0D372E",
+      "share": 0.099,
+      "hue": 167,
+      "light": 0.13,
+      "sat": 0.62
+    },
+    {
+      "color": "#155445",
+      "share": 0.097,
+      "hue": 166,
+      "light": 0.21,
+      "sat": 0.6
+    },
+    {
+      "color": "#104439",
+      "share": 0.093,
+      "hue": 167,
+      "light": 0.16,
+      "sat": 0.62
+    },
+    {
+      "color": "#0D3C32",
+      "share": 0.075,
+      "hue": 167,
+      "light": 0.14,
+      "sat": 0.64
+    }
+  ],
+  "needs_manual_review": false
+}

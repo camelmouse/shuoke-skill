@@ -16,6 +16,11 @@ from pptx.util import Emu
 EMU_PX = 9525.0  # 1 px = 9525 EMU（96 dpi）
 CHAPTERS = ["课程性质与定位", "教学目标与内容", "教学资源", "教学设计与实施", "存在问题与改革思路"]
 PLACEHOLDERS = ["TODO", "XXX", "待补", "lorem", "{{", "}}", "示例文本", "占位"]
+# 第二轮升级：口号式/绝对化表达，出现即视为内容不合格
+SLOGANS = ["一本教材打底", "各管一段", "不是越多越好", "各管一件具体的事",
+           "压缩到一节课里发生", "每个模块，都要有一个能交出来的成果",
+           "给材料、给留痕、给情境、给标准", "全链条覆盖", "全方位提升"]
+ABSOLUTES = ["全面实现", "完全解决", "精准赋能", "所有学生都", "每一项都", "每一项都"]
 
 
 def px(v):
@@ -122,6 +127,34 @@ def validate(path, course=None, manifest=None, slides_dir=None):
         cover = "\n".join(shape_text(s) for s in prs.slides[0].shapes)
         if course not in cover:
             add("error", "course-name", 1, "封面未出现课程名《%s》" % course)
+
+    # 第二轮升级：内容质量检查（有 career-map.json 时才做逻辑链检查）
+    all_text = []
+    for slide in prs.slides:
+        all_text.append("\n".join(shape_text(s) for s in slide.shapes if s.has_text_frame))
+    whole = "\n".join(all_text)
+    for phrase in SLOGANS + ABSOLUTES:
+        for i, t in enumerate(all_text, 1):
+            if phrase in t:
+                add("error", "content-slogan", i, "口号式/绝对化表达：%s" % phrase)
+    cmap_path = os.path.join(os.path.dirname(os.path.abspath(path)), "career-map.json")
+    if os.path.exists(cmap_path):
+        with open(cmap_path, encoding="utf-8") as f:
+            cmap = json.load(f)
+        subject = cmap.get("professional_subject", "")
+        micro = cmap.get("micro_direction", "")
+        if subject and micro and whole.count(micro) > whole.count(subject) * 2:
+            add("error", "content-subject", 0,
+                "微专业方向“%s”出现 %d 次，远超专业主体“%s”的 %d 次"
+                % (micro, whole.count(micro), subject, whole.count(subject)))
+        for link in cmap.get("links", []):
+            for key, label in (("course_ability", "课程能力"), ("outcome", "学习成果")):
+                v = link.get(key)
+                if v and v not in whole:
+                    add("warn", "content-chain", 0, "逻辑链中的%s未在 PPT 出现：%s" % (label, v))
+        ch4 = "".join(all_text[18:25])
+        if "判断" not in ch4 or ("公开资料" not in ch4 and "教师分析" not in ch4):
+            add("warn", "content-case", 0, "第四章未见“学生先判断”或事实/教师分析分界标识")
 
     errs = sum(1 for x in items if x["level"] == "error")
     warns = len(items) - errs
